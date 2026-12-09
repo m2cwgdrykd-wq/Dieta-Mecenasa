@@ -1,5 +1,6 @@
 import React, { useEffect, useLayoutEffect, useState } from 'react';
-import { Alert, View } from 'react-native';
+import { View } from 'react-native';
+import { Alert } from '../../utils/alert';
 import { router, useLocalSearchParams, useNavigation } from 'expo-router';
 import { useDb, useMutate } from '../../state/data';
 import { archiveProduct, getProduct, productUsage, saveProduct, toggleProductFavorite, type ProductInput } from '../../repo/products';

@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
-import { Alert, Pressable, Text, View } from 'react-native';
+import { Pressable, Text, View } from 'react-native';
+import { Alert } from '../../utils/alert';
 import { router } from 'expo-router';
 import { Feather } from '@expo/vector-icons';
 import { useData, useMutate } from '../../state/data';

@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
-import { Alert, View } from 'react-native';
+import { View } from 'react-native';
+import { Alert } from '../utils/alert';
 import { Feather } from '@expo/vector-icons';
 import { useData, useMutate } from '../state/data';
 import { applyTemplate, deleteTemplate, listTemplates, renameTemplate, type Template } from '../repo/templates';

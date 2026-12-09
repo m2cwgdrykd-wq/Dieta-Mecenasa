@@ -1,6 +1,7 @@
 import * as ImagePicker from 'expo-image-picker';
 import { Directory, File, Paths } from 'expo-file-system';
-import { Alert, Platform } from 'react-native';
+import { Platform } from 'react-native';
+import { Alert } from './alert';
 
 /**
  * Wybór zdjęcia z galerii lub aparatu i skopiowanie go do trwałego katalogu aplikacji

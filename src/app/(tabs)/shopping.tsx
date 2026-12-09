@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
-import { Alert, Pressable, Share, Text, View } from 'react-native';
+import { Platform, Pressable, Share, Text, View } from 'react-native';
+import { Alert } from '../../utils/alert';
 import { router } from 'expo-router';
 import { Feather } from '@expo/vector-icons';
 import { useData, useMutate } from '../../state/data';
@@ -41,8 +42,20 @@ export default function ShoppingScreen() {
 
   const share = async () => {
     if (!list) return;
+    const text = shoppingListText(list);
+    if (Platform.OS === 'web') {
+      // komputer: udostępnianie systemowe (jeśli jest) albo kopia do schowka
+      try {
+        if (navigator.share) await navigator.share({ title: 'Lista zakupów', text });
+        else {
+          await navigator.clipboard.writeText(text);
+          toast('Skopiowano listę do schowka – wklej ją np. w mailu');
+        }
+      } catch {}
+      return;
+    }
     try {
-      await Share.share({ message: shoppingListText(list), title: 'Lista zakupów' });
+      await Share.share({ message: text, title: 'Lista zakupów' });
     } catch {}
   };
 

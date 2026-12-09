@@ -46,7 +46,8 @@
     "test": "node --import tsx --test tests/*.test.ts",
     "build:apk": "npx eas-cli@latest build -p android --profile preview",
     "build:ios": "npx eas-cli@latest build -p ios --profile production",
-    "lint": "expo lint"
+    "lint": "expo lint",
+    "komputer": "expo export --platform web && npx --yes serve -s dist -l 3000"
   },
   "private": true
 }

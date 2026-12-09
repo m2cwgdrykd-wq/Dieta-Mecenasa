@@ -11,7 +11,7 @@ Osobista aplikacja mobilna (Android i iPhone) do kontroli kalorii i makroskładn
 ## Spis treści
 
 1. [Funkcje](#funkcje)
-2. [Szybki start – uruchomienie na telefonie w 5 minut](#szybki-start)
+2. [Szybki start – na komputerze lub telefonie](#szybki-start)
 3. [Instalacja na telefonie na stałe (Android / iPhone)](#instalacja-na-stałe)
 4. [Budowanie wersji Android i iOS](#budowanie)
 5. [Architektura](#architektura)
@@ -37,6 +37,21 @@ Osobista aplikacja mobilna (Android i iPhone) do kontroli kalorii i makroskładn
 ---
 
 ## Szybki start
+
+### Na komputerze (w przeglądarce)
+
+Potrzebujesz [Node.js 20+](https://nodejs.org) (wersja LTS). W folderze projektu:
+
+```bash
+npm install          # jednorazowo
+npm run komputer     # buduje aplikację i uruchamia ją pod adresem http://localhost:3000
+```
+
+Otwórz w przeglądarce (Chrome, Edge, Firefox, Safari) adres **http://localhost:3000**. Wygodnie jest zwęzić okno lub włączyć widok telefonu (F12 → ikona telefonu). Dane zapisują się w przeglądarce na tym komputerze. Zamknięcie terminala (Ctrl+C) zatrzymuje aplikację, dane zostają.
+
+Na komputerze nie działa skaner kodów (brak aparatu) – kod możesz wpisać ręcznie. Dane z komputera przeniesiesz na telefon przez *Ustawienia → Utwórz kopię zapasową* i *Przywróć z kopii*.
+
+### Na telefonie (Expo Go)
 
 Najszybszy sposób, aby używać aplikacji na telefonie (bez kompilowania), to **Expo Go**. Wszystkie moduły aplikacji (SQLite, aparat, zdjęcia, udostępnianie) są dostępne w Expo Go.
 

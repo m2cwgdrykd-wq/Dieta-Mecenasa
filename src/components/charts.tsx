@@ -7,8 +7,6 @@ import { fmt } from '../utils/format';
 import type { Macros } from '../domain/nutrition';
 import { Row, T } from './ui';
 
-const AnimatedCircle = Animated.createAnimatedComponent(Circle);
-
 /** Animowany pierścień postępu (kalorie). Powyżej 100% rysuje drugi pierścień ostrzegawczy. */
 export function Ring({
   size = 200,
@@ -29,15 +27,16 @@ export function Ring({
   const r = (size - stroke) / 2;
   const circ = 2 * Math.PI * r;
   const anim = useAnimValue(0);
-  const over = useAnimValue(0);
+  // wartość animacji przepisywana do stanu – zwykłe elementy SVG działają tak samo na telefonie i w przeglądarce
+  const [p, setP] = useState(0);
   useEffect(() => {
-    Animated.parallel([
-      Animated.timing(anim, { toValue: Math.min(1, Math.max(0, progress)), duration: 900, easing: Easing.out(Easing.cubic), useNativeDriver: false }),
-      Animated.timing(over, { toValue: Math.min(1, Math.max(0, progress - 1)), duration: 900, easing: Easing.out(Easing.cubic), useNativeDriver: false }),
-    ]).start();
-  }, [progress, anim, over]);
-  const offset = anim.interpolate({ inputRange: [0, 1], outputRange: [circ, 0] });
-  const overOffset = over.interpolate({ inputRange: [0, 1], outputRange: [circ, 0] });
+    const id = anim.addListener(({ value }) => setP(value));
+    Animated.timing(anim, { toValue: Math.max(0, Math.min(2, progress)), duration: 900, easing: Easing.out(Easing.cubic), useNativeDriver: false }).start();
+    return () => anim.removeListener(id);
+  }, [progress, anim]);
+  const main = Math.min(1, p);
+  const over = Math.min(1, Math.max(0, p - 1));
+  const cx = size / 2;
   return (
     <View style={{ width: size, height: size, alignItems: 'center', justifyContent: 'center' }}>
       <Svg width={size} height={size} style={{ position: 'absolute' }}>
@@ -47,31 +46,13 @@ export function Ring({
             <Stop offset="1" stopColor={color ?? c.gold} />
           </LinearGradient>
         </Defs>
-        <G rotation={-90} origin={`${size / 2}, ${size / 2}`}>
-          <Circle cx={size / 2} cy={size / 2} r={r} stroke={track ?? 'rgba(255,255,255,0.09)'} strokeWidth={stroke} fill="none" />
-          <AnimatedCircle
-            cx={size / 2}
-            cy={size / 2}
-            r={r}
-            stroke="url(#ring)"
-            strokeWidth={stroke}
-            fill="none"
-            strokeLinecap="round"
-            strokeDasharray={`${circ} ${circ}`}
-            strokeDashoffset={offset as any}
-          />
-          {progress > 1 && (
-            <AnimatedCircle
-              cx={size / 2}
-              cy={size / 2}
-              r={r}
-              stroke={c.danger}
-              strokeWidth={stroke}
-              fill="none"
-              strokeLinecap="round"
-              strokeDasharray={`${circ} ${circ}`}
-              strokeDashoffset={overOffset as any}
-            />
+        <G transform={`rotate(-90 ${cx} ${cx})`}>
+          <Circle cx={cx} cy={cx} r={r} stroke={track ?? 'rgba(255,255,255,0.09)'} strokeWidth={stroke} fill="none" />
+          {main > 0.001 && (
+            <Circle cx={cx} cy={cx} r={r} stroke="url(#ring)" strokeWidth={stroke} fill="none" strokeLinecap="round" strokeDasharray={`${circ} ${circ}`} strokeDashoffset={circ * (1 - main)} />
+          )}
+          {over > 0.001 && (
+            <Circle cx={cx} cy={cx} r={r} stroke={c.danger} strokeWidth={stroke} fill="none" strokeLinecap="round" strokeDasharray={`${circ} ${circ}`} strokeDashoffset={circ * (1 - over)} />
           )}
         </G>
       </Svg>
