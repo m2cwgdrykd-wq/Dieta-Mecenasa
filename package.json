@@ -47,7 +47,8 @@
     "build:apk": "npx eas-cli@latest build -p android --profile preview",
     "build:ios": "npx eas-cli@latest build -p ios --profile production",
     "lint": "expo lint",
-    "komputer": "expo export --platform web && npx --yes serve -s dist -l 3000"
+    "komputer": "expo export --platform web && npx --yes serve -s dist -l 3000",
+    "build:pwa": "expo export --platform web && node scripts/pwa.mjs"
   },
   "private": true
 }

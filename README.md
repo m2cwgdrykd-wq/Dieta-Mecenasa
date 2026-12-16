@@ -109,6 +109,27 @@ eas submit -p ios           # wysyłka do App Store Connect → TestFlight
 
 Bez płatnego konta Apple używaj aplikacji przez **Expo Go** (patrz Szybki start).
 
+### iPhone bez komputera i bez opłat – ikona na ekranie początkowym (Safari)
+
+Wersja webowa działa jak zwykła aplikacja: pełny ekran, własna ikona, dane zapisane w telefonie.
+Hosting jest darmowy (GitHub Pages), a publikacja dzieje się automatycznie (`.github/workflows/pages.yml`).
+
+1. Wgraj projekt do **publicznego** repozytorium GitHub (np. `dieta-mecenasa`), gałąź `main`.
+2. W repozytorium: **Settings → Pages → Source: GitHub Actions**.
+3. Po każdym pushu na `main` aplikacja jest budowana i publikowana pod
+   `https://<twoja-nazwa>.github.io/<nazwa-repozytorium>/`.
+4. Na iPhonie otwórz ten adres w **Safari** → przycisk **Udostępnij** → **Do ekranu początkowego** → **Dodaj**.
+
+Lokalnie: `EXPO_BASE_URL=/dieta-mecenasa npm run build:pwa` (wynik w `dist/`).
+
+Ważne:
+- Dane (posiłki, plan, dziennik) są tylko w tym telefonie, w pamięci tej „aplikacji” z ekranu początkowego.
+  Usunięcie ikony lub danych witryn w Safari je kasuje, więc regularnie rób **Kopię zapasową** (Ustawienia).
+- Skaner kodów kreskowych działa tylko w wersji natywnej; w wersji Safari kod wpisujesz ręcznie,
+  a wyszukiwanie w Open Food Facts działa normalnie.
+- Wymagany iOS 17 lub nowszy (baza SQLite w przeglądarce korzysta z pamięci OPFS).
+- Kod w publicznym repozytorium jest jawny; Twoje dane nigdy nie trafiają na serwer.
+
 ---
 
 ## Budowanie
