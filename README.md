@@ -115,7 +115,7 @@ Wersja webowa działa jak zwykła aplikacja: pełny ekran, własna ikona, dane z
 Hosting jest darmowy (GitHub Pages), a publikacja dzieje się automatycznie (`.github/workflows/pages.yml`).
 
 1. Wgraj projekt do **publicznego** repozytorium GitHub (np. `dieta-mecenasa`), gałąź `main`.
-2. W repozytorium: **Settings → Pages → Source: GitHub Actions**.
+2. Pierwsze wgranie gałęzi `gh-pages` (robi to workflow) samo włącza GitHub Pages. Jeśli nie, ustaw **Settings → Pages → Source: Deploy from a branch → gh-pages**.
 3. Po każdym pushu na `main` aplikacja jest budowana i publikowana pod
    `https://<twoja-nazwa>.github.io/<nazwa-repozytorium>/`.
 4. Na iPhonie otwórz ten adres w **Safari** → przycisk **Udostępnij** → **Do ekranu początkowego** → **Dodaj**.
